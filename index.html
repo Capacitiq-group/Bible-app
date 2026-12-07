@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bible Study</title>
+  <meta name="description" content="An offline study companion for all 66 books of the Bible — authors, dates, background, themes, people, places, events, lessons, memory verses and key scriptures in NLT and NIrV.">
+  <meta name="theme-color" content="#8a6214">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Bible Study">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <button class="icon-btn back-btn" id="backBtn" aria-label="Back" hidden>‹</button>
+      <a class="brand" href="#/home">
+        <span class="brand-mark" aria-hidden="true">✝</span>
+        <span class="brand-text">Bible Study</span>
+      </a>
+      <nav class="topnav" aria-label="Main">
+        <a href="#/overview" data-nav="overview">Overview</a>
+        <a href="#/favorites" data-nav="favorites">★ Favorites</a>
+        <a href="#/progress" data-nav="progress">Progress</a>
+        <button class="icon-btn" id="installBtn" aria-label="Install app" hidden>⤓ Install</button>
+        <button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙</button>
+      </nav>
+    </header>
+
+    <div class="statusline" id="statusLine">
+      <span id="offlineBadge" class="offline-badge" hidden>Offline — all content available</span>
+      <span id="swBadge" class="sw-badge" hidden></span>
+    </div>
+
+    <main id="view" class="view" aria-live="polite"></main>
+
+    <footer class="footer">
+      <p class="foot-note">
+        Scripture quotations marked <strong>NLT</strong> are taken from the Holy Bible, New Living Translation,
+        copyright © 1996, 2004, 2015 by Tyndale House Foundation. Used by permission of Tyndale House Publishers, Inc.,
+        Carol Stream, Illinois 60188. All rights reserved.
+      </p>
+      <p class="foot-note">
+        Scripture marked <strong>NIrV</strong> taken from the Holy Bible, NEW INTERNATIONAL READER’S VERSION® (NIrV®),
+        copyright © 1995, 1996, 1998, 2014 by Biblica, Inc.™ Used by permission of Biblica, Inc.™ All rights reserved worldwide.
+      </p>
+      <p class="foot-note foot-small">
+        “Read full chapter” links open on BibleGateway when you are online. Everything else works fully offline.
+        Your notes, favorites and progress stay on your device.
+      </p>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Settings">
+      <div class="modal-head">
+        <h2>Settings</h2>
+        <button class="icon-btn modal-close" id="settingsClose" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row">
+          <span class="setting-label">Text size</span>
+          <div class="seg" id="fontSizeSeg" role="group" aria-label="Text size">
+            <button data-fs="s">A−</button><button data-fs="m">A</button><button data-fs="l">A+</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">Default translation</span>
+          <div class="seg" id="transSeg" role="group" aria-label="Default translation">
+            <button data-tr="NLT">NLT</button><button data-tr="NIrV">NIrV</button><button data-tr="both">Both</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">Erase all personal data (notes, stars, progress)</span>
+          <button class="btn danger" id="resetDataBtn">Reset</button>
+        </div>
+        <p class="setting-hint">Everything you save stays in this browser only — nothing is uploaded anywhere.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data/books.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
